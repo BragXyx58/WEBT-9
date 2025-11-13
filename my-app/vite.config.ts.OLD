@@ -1,0 +1,17 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: {
+      // 🟢 НОВЫЙ КОД
+      // Мы будем проксировать /v1 напрямую, без /api
+      '/v1': {
+        target: 'https://optimade.materialscloud.org',
+        changeOrigin: true,
+        // 'rewrite' нам больше не нужен
+      },
+    },
+  },
+})
